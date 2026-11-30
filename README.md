@@ -80,6 +80,24 @@ With the default options (**built-in CSS** and **built-in JS** enabled), you onl
 
 The plugin loads its own CSS and JavaScript. Any HTTP(S) link, including a same-site relative link, with the class `link-preview` or `microlink-preview` gets a preview card automatically — no theme changes required. The first time a link is seen, the plugin fetches metadata from Microlink, stores it in `user/data/microlink/`, and displays the card; later visits use the cache. Local, private and reserved network targets are rejected.
 
+### Shortcode (simplest option)
+
+If the official [Shortcode Core](https://github.com/getgrav/grav-plugin-shortcode-core) plugin is installed, use this in any Markdown page:
+
+```markdown
+[microlink url="/community-run-2026"]Community Run Courir Paléo[/microlink]
+```
+
+Or, when the URL itself can serve as the label:
+
+```markdown
+[microlink]https://example.com/article[/microlink]
+```
+
+The shortcode creates the preview-marked link for you. `url` accepts an absolute HTTP(S) URL or a same-site path. The content between the tags is the accessible link label; alternatively use `title="…"`.
+
+Install and enable [Shortcode Core](https://github.com/getgrav/grav-plugin-shortcode-core) to use this feature. Without it, `[microlink]` remains literal text; regular Markdown link previews keep working.
+
 ### When the theme must be adapted
 
 You only need to touch your theme when the site is in a subdirectory (e.g. `https://example.com/blog/`).

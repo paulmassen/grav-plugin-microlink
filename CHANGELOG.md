@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.5.0
+
+- Add a `microlink` shortcode for the Grav Shortcode Core plugin.
+
 ## v1.4.3
 
 - Apply preview-card styles globally instead of only inside `.markdown-body`, so cards are visible with themes that render content in another container.

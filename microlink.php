@@ -24,6 +24,7 @@ class MicrolinkPlugin extends Plugin
         return [
             'onPluginsInitialized' => ['onPluginsInitialized', 0],
             'onRequestHandlerInit' => ['onRequestHandlerInit', 0],
+            'onShortcodeHandlers' => ['onShortcodeHandlers', 0],
         ];
     }
 
@@ -34,6 +35,15 @@ class MicrolinkPlugin extends Plugin
         }
 
         $this->enable(['onTwigSiteVariables' => ['onTwigSiteVariables', 0]]);
+    }
+
+    public function onShortcodeHandlers(): void
+    {
+        if (!isset($this->grav['shortcode'])) {
+            return;
+        }
+
+        $this->grav['shortcode']->registerAllShortcodes(__DIR__ . '/classes/shortcodes');
     }
 
     public function onTwigSiteVariables(): void

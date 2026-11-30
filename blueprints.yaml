@@ -1,7 +1,7 @@
 name: Microlink 
 slug: microlink
 type: plugin
-version: 1.4.3
+version: 1.5.0
 description: "Creates cached Microlink link-preview cards for Grav."
 demo: https://notes.paulmassendari.dev/miscellaneous
 homepage: https://github.com/paulmassen/grav-plugin-microlink
@@ -11,6 +11,10 @@ author:
   email: paulmassendari@pm.me
   url: https://github.com/paulmassen
 license: MIT
+compatibility:
+  grav: ['1.7', '2.0']
+dependencies:
+  - { name: shortcode-core, version: '>=5.3.0' }
 
 form:
   validation: loose
