@@ -46,16 +46,24 @@ You should end up with:
 your/site/grav/user/plugins/microlink/
 ```
 
+## Languages
+
+The administration fields are translated into English, French and Spanish through Grav’s language system. Browser status text also follows the page language (`<html lang>`), with English as fallback.
+
 ## Configuration
 
 Default config and options:
 
 ```yaml
 enabled: true           # Enable or disable the plugin
+built_in_css: true      # Load the preview-card stylesheet
+built_in_js: true       # Load the preview-card script
 cache_ttl_days: 7       # Number of days before a cached response is considered stale (1–365)
 ```
 
 - **enabled** – Turns the plugin on or off.
+- **built_in_css** – Loads the default stylesheet for preview cards.
+- **built_in_js** – Loads the default script for preview cards.
 - **cache_ttl_days** – How long each cached response is used. After that, the next request will call the Microlink API again and update the cache.
 
 You can edit this under **Plugins → Microlink** in the Admin panel.
@@ -70,14 +78,11 @@ With the default options (**built-in CSS** and **built-in JS** enabled), you onl
 [Read this article](https://example.com/article?classes=link-preview&target=_blank)
 ```
 
-The plugin loads its own CSS and JavaScript. Any link with the class `link-preview` or `microlink-preview` inside a `.markdown-body` container gets a preview card automatically — no theme changes required. The first time a link is seen, the plugin fetches metadata from Microlink, stores it in `user/data/microlink/`, and displays the card; later visits use the cache.
+The plugin loads its own CSS and JavaScript. Any external link with the class `link-preview` or `microlink-preview` gets a preview card automatically — no theme changes required. The first time a link is seen, the plugin fetches metadata from Microlink, stores it in `user/data/microlink/`, and displays the card; later visits use the cache. Local, private and reserved network targets are rejected.
 
 ### When the theme must be adapted
 
-You only need to touch your theme if:
-
-- **Previews don’t show** and your content is inside `.markdown-body`, or
-- **The site is in a subdirectory** (e.g. `https://example.com/blog/`).
+You only need to touch your theme when the site is in a subdirectory (e.g. `https://example.com/blog/`).
 
 In that case, make sure the cache URL is passed to the script by adding this on the `<body>` in your layout (e.g. `base.html.twig`):
 

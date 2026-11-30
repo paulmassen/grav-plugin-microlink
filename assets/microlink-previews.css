@@ -26,6 +26,11 @@
     opacity: 0.8;
 }
 
+.microlink-preview-placeholder--error {
+    min-height: auto;
+    color: #9f1239;
+}
+
 /* Carte : bordure + ombre visibles, priorité sur .markdown-body a */
 .markdown-body a.microlink-preview-card {
     display: flex !important;

@@ -1,6 +1,19 @@
-# v1.2.0
-## 01/28/2026
+# Changelog
 
-1. [](#new)
-    * Added cache for images
+## v1.4.0
 
+- Add French, English and Spanish translations for every visible administration setting and browser preview state.
+- Select browser preview text from the document language, with English as fallback.
+
+## v1.3.0
+
+- Reject malformed and non-public target URLs before they reach Microlink.
+- Add strict endpoint routing, JSON security headers, bounded cURL requests and cache locks.
+- Cache only validated bitmap images and correct the local image extension on first request.
+- Make link previews work outside `.markdown-body`, use safe DOM construction and provide French loading/error states.
+
+## v1.2.0
+
+### 2026-01-28
+
+- Added cache for images.
