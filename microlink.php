@@ -87,6 +87,7 @@ class MicrolinkPlugin extends Plugin
         }
 
         $url = trim($rawUrl);
+        $url = $this->toAbsoluteUrl($url, $event->getRequest()->getUri());
         if ($url === '' || !$this->isPublicHttpUrl($url)) {
             $this->setJsonResponse($event, 400, ['status' => 'error', 'message' => $this->translate('PLUGIN_MICROLINK.ERROR_INVALID_URL')]);
             return;
@@ -335,6 +336,27 @@ class MicrolinkPlugin extends Plugin
         curl_close($curl);
 
         return $ok !== false && $status >= 200 && $status < 300 && $body !== '' ? $body : null;
+    }
+
+    private function toAbsoluteUrl(string $url, $requestUri): string
+    {
+        if (filter_var($url, FILTER_VALIDATE_URL) !== false) {
+            return $url;
+        }
+
+        if ($url === '' || $url[0] !== '/') {
+            return '';
+        }
+
+        $scheme = $requestUri->getScheme();
+        $host = $requestUri->getHost();
+        if ($scheme === '' || $host === '') {
+            return '';
+        }
+
+        $port = $requestUri->getPort();
+        $authority = $host . ($port !== null && !in_array($port, [80, 443], true) ? ':' . $port : '');
+        return $scheme . '://' . $authority . $url;
     }
 
     private function isPublicHttpUrl(string $url): bool

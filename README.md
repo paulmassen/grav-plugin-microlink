@@ -78,7 +78,7 @@ With the default options (**built-in CSS** and **built-in JS** enabled), you onl
 [Read this article](https://example.com/article?classes=link-preview&target=_blank)
 ```
 
-The plugin loads its own CSS and JavaScript. Any external link with the class `link-preview` or `microlink-preview` gets a preview card automatically — no theme changes required. The first time a link is seen, the plugin fetches metadata from Microlink, stores it in `user/data/microlink/`, and displays the card; later visits use the cache. Local, private and reserved network targets are rejected.
+The plugin loads its own CSS and JavaScript. Any HTTP(S) link, including a same-site relative link, with the class `link-preview` or `microlink-preview` gets a preview card automatically — no theme changes required. The first time a link is seen, the plugin fetches metadata from Microlink, stores it in `user/data/microlink/`, and displays the card; later visits use the cache. Local, private and reserved network targets are rejected.
 
 ### When the theme must be adapted
 

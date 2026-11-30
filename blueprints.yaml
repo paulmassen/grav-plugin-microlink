@@ -1,7 +1,7 @@
 name: Microlink 
 slug: microlink
 type: plugin
-version: 1.4.1
+version: 1.4.2
 description: "Creates cached Microlink link-preview cards for Grav."
 demo: https://notes.paulmassendari.dev/miscellaneous
 homepage: https://github.com/paulmassen/grav-plugin-microlink

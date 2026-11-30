@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.4.2
+
+- Support preview-marked internal links, including Grav Markdown links such as `/community-run-2026?classes=link-preview`.
+
 ## v1.4.1
 
 - Load Grav-native language catalogs for French, English and Spanish instead of a custom combined catalog.

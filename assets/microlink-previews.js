@@ -9,7 +9,7 @@
 
     var cacheUrl = document.body && document.body.dataset.microlinkCache;
     var MICROLINK_API = cacheUrl || '/microlink-cache';
-    var SELECTOR = 'a[href^="http"].link-preview, a[href^="http"].microlink-preview';
+    var SELECTOR = 'a.link-preview, a.microlink-preview';
     var messages = window.GravMicrolinkI18n || {
         loading: 'Loading preview…',
         unavailable: 'Preview unavailable.'
@@ -17,7 +17,7 @@
 
     function isExternalUrl(href) {
         try {
-            var url = new URL(href);
+            var url = new URL(href, window.location.href);
             return url.protocol === 'http:' || url.protocol === 'https:';
         } catch (error) {
             return false;
