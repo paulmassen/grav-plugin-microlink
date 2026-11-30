@@ -10,13 +10,10 @@
     var cacheUrl = document.body && document.body.dataset.microlinkCache;
     var MICROLINK_API = cacheUrl || '/microlink-cache';
     var SELECTOR = 'a[href^="http"].link-preview, a[href^="http"].microlink-preview';
-    var locale = (document.documentElement.lang || navigator.language || 'en').toLowerCase().split('-')[0];
-    var translations = {
-        en: { loading: 'Loading preview…', unavailable: 'Preview unavailable.' },
-        fr: { loading: 'Chargement de l’aperçu…', unavailable: 'Aperçu indisponible.' },
-        es: { loading: 'Cargando la vista previa…', unavailable: 'Vista previa no disponible.' }
+    var messages = window.GravMicrolinkI18n || {
+        loading: 'Loading preview…',
+        unavailable: 'Preview unavailable.'
     };
-    var messages = translations[locale] || translations.en;
 
     function isExternalUrl(href) {
         try {

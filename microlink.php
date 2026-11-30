@@ -41,6 +41,15 @@ class MicrolinkPlugin extends Plugin
         $base = rtrim($this->grav['base_url_relative'] ?? '', '/');
         $this->grav['twig']->twig_vars['microlink_cache_url'] = ($base ? $base . '/' : '/') . 'microlink-cache';
 
+        if ($this->config->get('plugins.microlink.built_in_js', true)) {
+            $messages = [
+                'loading' => $this->translate('PLUGIN_MICROLINK.PREVIEW_LOADING'),
+                'unavailable' => $this->translate('PLUGIN_MICROLINK.PREVIEW_UNAVAILABLE'),
+            ];
+            $script = 'window.GravMicrolinkI18n = ' . json_encode($messages, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE) . ';';
+            $this->grav['assets']->addInlineJs($script, ['group' => 'bottom', 'priority' => 100]);
+        }
+
         if ($this->config->get('plugins.microlink.built_in_css', true)) {
             $this->grav['assets']->addCss('plugin://microlink/assets/microlink-previews.css', 101);
         }
@@ -73,13 +82,13 @@ class MicrolinkPlugin extends Plugin
         parse_str($event->getRequest()->getUri()->getQuery(), $params);
         $rawUrl = $params['url'] ?? null;
         if (!is_string($rawUrl)) {
-            $this->setJsonResponse($event, 400, ['status' => 'error', 'message' => 'Invalid url parameter or missing']);
+            $this->setJsonResponse($event, 400, ['status' => 'error', 'message' => $this->translate('PLUGIN_MICROLINK.ERROR_INVALID_URL')]);
             return;
         }
 
         $url = trim($rawUrl);
         if ($url === '' || !$this->isPublicHttpUrl($url)) {
-            $this->setJsonResponse($event, 400, ['status' => 'error', 'message' => 'Invalid url parameter or missing']);
+            $this->setJsonResponse($event, 400, ['status' => 'error', 'message' => $this->translate('PLUGIN_MICROLINK.ERROR_INVALID_URL')]);
             return;
         }
 
@@ -114,13 +123,13 @@ class MicrolinkPlugin extends Plugin
                 $apiUrl = self::API_URL . '?url=' . rawurlencode($urlNormalized) . '&screenshot=true';
                 $json = $this->httpGet($apiUrl, self::MAX_RESPONSE_BYTES, true);
                 if ($json === null) {
-                    $this->setJsonResponse($event, 502, ['status' => 'error', 'message' => 'Unable to retrieve Microlink data']);
+                    $this->setJsonResponse($event, 502, ['status' => 'error', 'message' => $this->translate('PLUGIN_MICROLINK.ERROR_RETRIEVE_FAILED')]);
                     return;
                 }
 
                 $data = json_decode($json, true);
                 if (!is_array($data)) {
-                    $this->setJsonResponse($event, 502, ['status' => 'error', 'message' => 'Invalid Microlink response']);
+                    $this->setJsonResponse($event, 502, ['status' => 'error', 'message' => $this->translate('PLUGIN_MICROLINK.ERROR_INVALID_RESPONSE')]);
                     return;
                 }
 
@@ -135,25 +144,25 @@ class MicrolinkPlugin extends Plugin
             return;
         }
 
-        $this->setJsonResponse($event, 503, ['status' => 'error', 'message' => 'Preview is currently being generated']);
+        $this->setJsonResponse($event, 503, ['status' => 'error', 'message' => $this->translate('PLUGIN_MICROLINK.ERROR_PREVIEW_PENDING')]);
     }
 
     private function handleImageRequest(RequestHandlerEvent $event, string $filename): void
     {
         if (!preg_match('/^[a-f0-9]{32}\.(png|jpe?g|gif|webp|ico)$/i', $filename)) {
-            $this->setJsonResponse($event, 404, ['status' => 'error', 'message' => 'Image not found']);
+            $this->setJsonResponse($event, 404, ['status' => 'error', 'message' => $this->translate('PLUGIN_MICROLINK.ERROR_IMAGE_NOT_FOUND')]);
             return;
         }
 
         $filePath = $this->getImagesDir() . '/' . $filename;
         if (!is_file($filePath) || !is_readable($filePath)) {
-            $this->setJsonResponse($event, 404, ['status' => 'error', 'message' => 'Image not found']);
+            $this->setJsonResponse($event, 404, ['status' => 'error', 'message' => $this->translate('PLUGIN_MICROLINK.ERROR_IMAGE_NOT_FOUND')]);
             return;
         }
 
         $body = file_get_contents($filePath);
         if ($body === false) {
-            $this->setJsonResponse($event, 404, ['status' => 'error', 'message' => 'Image not found']);
+            $this->setJsonResponse($event, 404, ['status' => 'error', 'message' => $this->translate('PLUGIN_MICROLINK.ERROR_IMAGE_NOT_FOUND')]);
             return;
         }
 
@@ -164,6 +173,12 @@ class MicrolinkPlugin extends Plugin
             'Cache-Control' => 'public, max-age=604800, immutable',
             'X-Content-Type-Options' => 'nosniff',
         ], $body));
+    }
+
+    private function translate(string $key): string
+    {
+        $language = $this->grav['language'] ?? null;
+        return $language ? $language->translate($key) : $key;
     }
 
     private function setJsonResponse(RequestHandlerEvent $event, int $status, $data, int $maxAge = 0): void
@@ -179,7 +194,7 @@ class MicrolinkPlugin extends Plugin
         try {
             return json_encode($data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
         } catch (\JsonException $exception) {
-            return '{"status":"error","message":"Unable to encode Microlink data"}';
+            return '{"status":"error","message":' . json_encode($this->translate('PLUGIN_MICROLINK.ERROR_ENCODE_FAILED'), JSON_UNESCAPED_UNICODE) . '}';
         }
     }
 

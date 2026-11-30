@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.4.1
+
+- Load Grav-native language catalogs for French, English and Spanish instead of a custom combined catalog.
+- Translate API error messages and inject translated browser preview states from Grav on every page.
+
 ## v1.4.0
 
 - Add French, English and Spanish translations for every visible administration setting and browser preview state.
