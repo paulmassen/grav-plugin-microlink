@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.4.3
+
+- Apply preview-card styles globally instead of only inside `.markdown-body`, so cards are visible with themes that render content in another container.
+
 ## v1.4.2
 
 - Support preview-marked internal links, including Grav Markdown links such as `/community-run-2026?classes=link-preview`.

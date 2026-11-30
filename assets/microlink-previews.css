@@ -1,16 +1,15 @@
-/* Microlink – Aperçus de liens
-   Préfixe .markdown-body pour battre .markdown-body a en spécificité */
-.markdown-body .microlink-preview-wrapper {
+/* Microlink – Aperçus de liens */
+.microlink-preview-wrapper {
     display: block;
     margin: 0.75rem 0;
 }
 
-.markdown-body .microlink-preview-wrapper>a.link-preview,
-.markdown-body .microlink-preview-wrapper>a.microlink-preview {
+.microlink-preview-wrapper>a.link-preview,
+.microlink-preview-wrapper>a.microlink-preview {
     display: inline;
 }
 
-.markdown-body .microlink-preview-placeholder {
+.microlink-preview-placeholder {
     min-height: 80px;
     display: flex;
     align-items: center;
@@ -18,11 +17,11 @@
     font-size: 0.875rem;
 }
 
-.dark .markdown-body .microlink-preview-placeholder {
+.dark .microlink-preview-placeholder {
     color: rgba(255, 255, 255, 0.6);
 }
 
-.markdown-body .microlink-preview-loading {
+.microlink-preview-loading {
     opacity: 0.8;
 }
 
@@ -32,7 +31,7 @@
 }
 
 /* Carte : bordure + ombre visibles, priorité sur .markdown-body a */
-.markdown-body a.microlink-preview-card {
+a.microlink-preview-card {
     display: flex !important;
     align-items: stretch;
     max-width: 480px;
@@ -50,14 +49,14 @@
     transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
 }
 
-.markdown-body a.microlink-preview-card:hover {
+a.microlink-preview-card:hover {
     border-color: rgba(0, 0, 0, 0.22);
     box-shadow:
         0 2px 8px rgba(0, 0, 0, 0.12),
         0 8px 28px rgba(0, 0, 0, 0.1);
 }
 
-.dark .markdown-body a.microlink-preview-card {
+.dark a.microlink-preview-card {
     background: rgba(255, 255, 255, 0.06);
     border: 1px solid rgba(255, 255, 255, 0.14);
     box-shadow:
@@ -65,14 +64,14 @@
         0 4px 16px rgba(0, 0, 0, 0.28);
 }
 
-.dark .markdown-body a.microlink-preview-card:hover {
+.dark a.microlink-preview-card:hover {
     border-color: rgba(255, 255, 255, 0.22);
     box-shadow:
         0 2px 10px rgba(0, 0, 0, 0.4),
         0 8px 32px rgba(0, 0, 0, 0.32);
 }
 
-.markdown-body .microlink-preview-card__image {
+.microlink-preview-card__image {
     width: 120px;
     min-width: 120px;
     flex-shrink: 0;
@@ -81,11 +80,11 @@
     background-color: #e5e7eb;
 }
 
-.dark .markdown-body .microlink-preview-card__image {
+.dark .microlink-preview-card__image {
     background-color: rgba(255, 255, 255, 0.08);
 }
 
-.markdown-body .microlink-preview-card__content {
+.microlink-preview-card__content {
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -95,7 +94,7 @@
     min-width: 0;
 }
 
-.markdown-body .microlink-preview-card__title {
+.microlink-preview-card__title {
     font-weight: 600;
     font-size: 0.9375rem;
     line-height: 1.3;
@@ -107,11 +106,11 @@
     overflow: hidden;
 }
 
-.dark .markdown-body .microlink-preview-card__title {
+.dark .microlink-preview-card__title {
     color: #f0f0f0;
 }
 
-.markdown-body .microlink-preview-card__description {
+.microlink-preview-card__description {
     font-size: 0.8125rem;
     line-height: 1.4;
     color: #525252;
@@ -122,21 +121,21 @@
     overflow: hidden;
 }
 
-.dark .markdown-body .microlink-preview-card__description {
+.dark .microlink-preview-card__description {
     color: rgba(255, 255, 255, 0.7);
 }
 
-.markdown-body .microlink-preview-card__url {
+.microlink-preview-card__url {
     font-size: 0.75rem;
     color: #737373;
     opacity: 0.95;
     text-decoration: none;
 }
 
-.dark .markdown-body .microlink-preview-card__url {
+.dark .microlink-preview-card__url {
     color: rgba(255, 255, 255, 0.5);
 }
 
-.markdown-body .microlink-preview-card--no-image .microlink-preview-card__content {
+.microlink-preview-card--no-image .microlink-preview-card__content {
     padding: 1rem;
 }
